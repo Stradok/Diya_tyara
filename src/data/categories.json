@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "land-cruiser-prado",
+    "nameEn": "Land Cruiser Prado",
+    "nameAr": "لاند كروزر برادو"
+  },
+  {
+    "slug": "lexus-gx460",
+    "nameEn": "Lexus GX460",
+    "nameAr": "لكزس GX460"
+  },
+  {
+    "slug": "lexus-lx570",
+    "nameEn": "Lexus LX570",
+    "nameAr": "لكزس LX570"
+  },
+  {
+    "slug": "land-cruiser",
+    "nameEn": "Land Cruiser",
+    "nameAr": "لاند كروزر"
+  },
+  {
+    "slug": "hilux",
+    "nameEn": "Hilux",
+    "nameAr": "هايلوكس"
+  },
+  {
+    "slug": "fortuner",
+    "nameEn": "Fortuner",
+    "nameAr": "فورتشنر"
+  },
+  {
+    "slug": "hiace",
+    "nameEn": "Hiace",
+    "nameAr": "هايس"
+  },
+  {
+    "slug": "coaster",
+    "nameEn": "Coaster",
+    "nameAr": "كوستر"
+  },
+  {
+    "slug": "sequoia",
+    "nameEn": "Sequoia",
+    "nameAr": "سيكويا"
+  },
+  {
+    "slug": "sienta",
+    "nameEn": "Sienta",
+    "nameAr": "سيينتا"
+  },
+  {
+    "slug": "tundra",
+    "nameEn": "Tundra",
+    "nameAr": "تندرا"
+  },
+  {
+    "slug": "rav4",
+    "nameEn": "RAV4",
+    "nameAr": "راف 4"
+  },
+  {
+    "slug": "camry",
+    "nameEn": "Camry",
+    "nameAr": "كامري"
+  },
+  {
+    "slug": "corolla",
+    "nameEn": "Corolla",
+    "nameAr": "كورولا"
+  },
+  {
+    "slug": "scion-tc",
+    "nameEn": "Scion tC",
+    "nameAr": "سايون تي سي"
+  },
+  {
+    "slug": "other",
+    "nameEn": "Other Parts",
+    "nameAr": "قطع أخرى"
+  }
+]

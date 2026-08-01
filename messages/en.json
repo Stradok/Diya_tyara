@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "title": "AutoParts Hub — Genuine Toyota Spare Parts",
+    "description": "Genuine and quality Toyota spare parts, delivered across Saudi Arabia."
+  },
+  "nav": {
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart",
+    "allCategories": "All categories",
+    "home": "Home"
+  },
+  "hero": {
+    "eyebrow": "Genuine Toyota parts, delivered",
+    "title": "Everything your car needs, in one place",
+    "subtitle": "Search by OEM part number or browse by model to find the right fit, fast.",
+    "cta": "Shop now",
+    "searchPlaceholder": "Search by part number or name…"
+  },
+  "categories": {
+    "title": "Shop by model",
+    "subtitle": "Find genuine parts fitted to your exact Toyota, Lexus, or Scion.",
+    "viewAll": "View all parts",
+    "partsCount": "{count, plural, one {# part} other {# parts}}"
+  },
+  "product": {
+    "addToCart": "Add to cart",
+    "viewDetails": "View details",
+    "outOfStock": "Out of stock",
+    "priceOnRequest": "Price on request",
+    "inStock": "In stock",
+    "partNumber": "Part number",
+    "fits": "Fits",
+    "years": "Model years",
+    "engines": "Engine",
+    "material": "Material",
+    "quantityAvailable": "Available stock",
+    "price": "Price",
+    "related": "You may also need"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "continueShopping": "Continue shopping",
+    "subtotal": "Subtotal",
+    "checkoutWhatsapp": "Checkout via WhatsApp",
+    "checkoutNote": "We'll open WhatsApp with your order details so we can confirm price, availability, and delivery with you directly.",
+    "remove": "Remove",
+    "quantity": "Qty"
+  },
+  "howItWorks": {
+    "title": "How ordering works",
+    "step1Title": "Browse or search",
+    "step1Desc": "Find your part by model or OEM part number.",
+    "step2Title": "Add to cart",
+    "step2Desc": "Build your order and review the subtotal.",
+    "step3Title": "Confirm on WhatsApp",
+    "step3Desc": "Send your order and we'll confirm price, stock, and delivery with you directly."
+  },
+  "whatsapp": {
+    "greeting": "Hello! I'd like to order the following parts:",
+    "cta": "Chat with us"
+  },
+  "footer": {
+    "tagline": "A Saudi store specialized in genuine Toyota spare parts and accessories.",
+    "usefulLinks": "Useful links",
+    "privacyPolicy": "Privacy policy",
+    "returnsPolicy": "Returns & exchange policy",
+    "aboutUs": "About us",
+    "commercialRegister": "Commercial Registration",
+    "rights": "All rights reserved."
+  },
+  "trust": {
+    "customerService": "Customer service",
+    "customerServiceDesc": "Here to help with fitment questions",
+    "fastDelivery": "Fast delivery",
+    "fastDeliveryDesc": "Across Riyadh and the Kingdom",
+    "quality": "Genuine quality",
+    "qualityDesc": "OEM and OEM-equivalent parts only"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "q1": "Are the parts on display genuine?",
+    "a1": "We only list genuine OEM or OEM-equivalent parts, and note the source for every listing.",
+    "q2": "What payment methods are available?",
+    "a2": "For this demo, orders are confirmed over WhatsApp — no online payment is processed on the site yet.",
+    "q3": "How long does delivery take?",
+    "a3": "Delivery times are confirmed with you directly over WhatsApp once your order is placed.",
+    "q4": "What is the return policy?",
+    "a4": "Return and exchange details are confirmed per order over WhatsApp."
+  }
+}
