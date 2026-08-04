@@ -28,8 +28,8 @@ export default async function CategoryPage({
   return (
     <main className="flex-1 mx-auto max-w-7xl w-full px-4 sm:px-6 py-12">
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-black tracking-tight">{name}</h1>
-        <p className="text-muted mt-1">{t("partsCount", { count: products.length })}</p>
+        <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.02em]">{name}</h1>
+        <p className="label-caps text-[10.5px] text-muted-2 mt-2">{t("partsCount", { count: products.length })}</p>
       </div>
 
       {products.length === 0 ? (

@@ -13,7 +13,7 @@ export function LanguageSwitcher() {
     <button
       type="button"
       onClick={() => router.replace(pathname, { locale: next })}
-      className="text-sm font-medium tracking-wide text-foreground/80 hover:text-accent transition-colors px-2 py-1 rounded-md border border-border hover:border-accent/60 cursor-pointer"
+      className="label-caps text-[10.5px] text-foreground/80 hover:text-accent transition-colors px-3 py-2 cursor-pointer"
       aria-label="Switch language"
     >
       {next === "ar" ? "العربية" : "English"}

@@ -10,18 +10,15 @@ export async function TrustBadges() {
   ];
 
   return (
-    <section className="mx-auto max-w-7xl px-4 sm:px-6 py-6">
-      <div className="grid sm:grid-cols-3 gap-4">
+    <section className="border-t border-border">
+      <div className="mx-auto max-w-6xl px-6 sm:px-10 py-10 grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
         {items.map(({ icon: Icon, title, desc }) => (
-          <div
-            key={title}
-            className="flex flex-col items-center text-center gap-3 rounded-2xl border border-border bg-surface p-7"
-          >
-            <div className="flex items-center justify-center size-12 rounded-full bg-surface-2 text-accent">
-              <Icon className="size-6" strokeWidth={1.5} />
+          <div key={title} className="flex items-center gap-4 py-5 sm:py-0 sm:px-8 first:ps-0">
+            <Icon className="size-5 text-accent shrink-0" strokeWidth={1.25} />
+            <div>
+              <div className="font-display font-semibold text-sm">{title}</div>
+              <div className="text-xs text-muted mt-0.5">{desc}</div>
             </div>
-            <div className="font-bold text-sm">{title}</div>
-            <div className="text-xs text-muted text-balance">{desc}</div>
           </div>
         ))}
       </div>

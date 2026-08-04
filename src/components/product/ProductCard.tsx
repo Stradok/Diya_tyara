@@ -41,38 +41,39 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay: (index % 6) * 0.05 }}
-      className="group relative flex flex-col rounded-2xl border border-border bg-surface overflow-hidden hover:border-accent/50 transition-colors"
+      className="group relative flex flex-col rounded-lg border border-border bg-surface overflow-hidden hover:border-accent/50 transition-colors"
     >
       <button
         type="button"
         onClick={() => setLiked((v) => !v)}
         aria-label="wishlist"
-        className="absolute top-2.5 end-2.5 z-10 flex items-center justify-center size-8 rounded-full bg-background/70 backdrop-blur hover:bg-background transition-colors"
+        className="absolute top-2.5 end-2.5 z-10 flex items-center justify-center size-8 hover:text-accent transition-colors"
       >
         <Heart
           className={`size-4 transition-colors ${liked ? "fill-accent text-accent" : "text-foreground/70"}`}
+          strokeWidth={1.5}
         />
       </button>
 
       <Link href={`/product/${product.slug}`} className="relative aspect-4/3 flex items-center justify-center bg-surface-2 overflow-hidden">
         <Wrench className="size-10 text-foreground/25 group-hover:text-accent/50 group-hover:scale-110 transition-all duration-300" strokeWidth={1.25} />
         {!hasPrice && (
-          <span className="absolute bottom-2 start-2 text-[11px] font-medium px-2 py-0.5 rounded-full bg-background/80 text-muted">
+          <span className="absolute bottom-2.5 start-2.5 label-caps text-[10px] text-muted-2">
             {t("priceOnRequest")}
           </span>
         )}
       </Link>
 
       <div className="flex flex-col gap-1.5 p-4">
-        <Link href={`/product/${product.slug}`} className="font-semibold text-sm leading-snug line-clamp-2 min-h-[2.5em] hover:text-accent transition-colors">
+        <Link href={`/product/${product.slug}`} className="font-display font-medium text-sm leading-snug line-clamp-2 min-h-[2.5em] hover:text-accent transition-colors">
           {name}
         </Link>
-        <span className="text-xs text-muted font-mono">{product.partNumber}</span>
+        <span className="text-xs text-muted-2 font-mono">{product.partNumber}</span>
 
         <div className="flex items-baseline gap-2 mt-1">
           {hasPrice ? (
             <>
-              <span className="font-bold text-base">{formatSar(product.priceSar!, locale)}</span>
+              <span className="font-display font-semibold text-base">{formatSar(product.priceSar!, locale)}</span>
               {product.compareAtPriceSar && (
                 <span className="text-xs text-muted line-through">
                   {formatSar(product.compareAtPriceSar, locale)}
@@ -88,9 +89,9 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           <button
             type="button"
             onClick={handleAdd}
-            className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-accent text-accent-foreground text-sm font-bold py-2.5 hover:brightness-110 active:scale-[0.98] transition-all"
+            className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-accent text-accent-foreground label-caps text-[10.5px] py-2.5 hover:brightness-110 active:scale-[0.98] transition-all"
           >
-            {added ? <Check className="size-4" /> : <ShoppingCart className="size-4" />}
+            {added ? <Check className="size-4" /> : <ShoppingCart className="size-3.5" />}
             {added ? "" : t("addToCart")}
           </button>
         ) : (
@@ -98,7 +99,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
             href={buildWhatsAppLink(`${tw("greeting")} ${product.partNumber} - ${name}`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full border border-border text-sm font-semibold py-2.5 hover:border-accent/60 hover:text-accent transition-colors"
+            className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full border border-border label-caps text-[10.5px] py-2.5 hover:border-accent/60 hover:text-accent transition-colors"
           >
             {tw("cta")}
           </a>

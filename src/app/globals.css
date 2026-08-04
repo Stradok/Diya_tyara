@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0b;
-  --surface: #161618;
-  --surface-2: #1e1e21;
-  --foreground: #f5f5f4;
-  --muted: #9a9a9f;
-  --accent: #f0a51c;
-  --accent-foreground: #14100a;
-  --border: #2a2a2e;
-  --glow: #ffffff;
+  --background: #0a0c0e;
+  --surface: #101317;
+  --surface-2: #14181d;
+  --foreground: #ede7dc;
+  --muted: #9ea5a8;
+  --muted-2: #6c7378;
+  --accent: #e8913c;
+  --accent-foreground: #0a0c0e;
+  --teal: #2e6b72;
+  --border: rgba(237, 231, 220, 0.13);
+  --border-strong: rgba(237, 231, 220, 0.22);
 }
 
 @theme inline {
@@ -18,16 +20,26 @@
   --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-teal: var(--teal);
   --color-border: var(--border);
-  --color-glow: var(--glow);
+  --color-border-strong: var(--border-strong);
   --font-sans: var(--font-body);
   --font-arabic: var(--font-body-ar);
+  --font-display: var(--font-display);
+  --font-display-ar: var(--font-display-ar);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -35,29 +47,53 @@ body {
   color: var(--foreground);
 }
 
-/* Subtle glowing chevron/frame lines used behind hero + category art */
-.glow-line {
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--glow) 70%, transparent));
-}
-
 .text-balance {
   text-wrap: balance;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
+/* Label typography rules: display face for headings/wordmark, wide tracking
+   uppercase for small labels. Applied via utility classes, not globally. */
+.font-display {
+  font-family: var(--font-display);
+}
+:dir(rtl) .font-display {
+  font-family: var(--font-display-ar);
 }
 
-.animate-pulse-glow {
-  animation: pulse-glow 3.5s ease-in-out infinite;
+.label-caps {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+
+.hairline {
+  border-color: var(--border);
+}
+
+/* Motion is opt-in: JS adds this to <html> only after confirming
+   prefers-reduced-motion is not set, so the no-JS / reduced-motion render
+   is already the finished page (see MotionGate). */
+.motion-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.motion-ready .reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1.5px var(--border-strong);
+  color: transparent;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }

@@ -1,27 +1,73 @@
 {
   "meta": {
-    "title": "AutoParts Hub — Genuine Toyota Spare Parts",
-    "description": "Genuine and quality Toyota spare parts, delivered across Saudi Arabia."
+    "title": "AutoParts — Genuine Toyota Spare Parts, Riyadh",
+    "description": "Genuine and quality Toyota spare parts, delivered across Riyadh."
   },
   "nav": {
     "search": "Search",
     "account": "Account",
     "cart": "Cart",
     "allCategories": "All categories",
-    "home": "Home"
+    "home": "Home",
+    "menu": "Menu",
+    "close": "Close",
+    "order": "Order on WhatsApp"
   },
   "hero": {
-    "eyebrow": "Genuine Toyota parts, delivered",
+    "eyebrow": "Genuine Toyota parts — Riyadh",
     "title": "Everything your car needs, in one place",
     "subtitle": "Search by OEM part number or browse by model to find the right fit, fast.",
     "cta": "Shop now",
     "searchPlaceholder": "Search by part number or name…"
+  },
+  "portal": {
+    "wordmarkStart": "Auto",
+    "wordmarkEnd": "Parts",
+    "eyebrow": "Genuine parts, Riyadh",
+    "cornerTop": "Est. Riyadh",
+    "cornerBottom": "KSA / 01",
+    "scroll": "Scroll"
+  },
+  "statement": {
+    "label": "The catalogue",
+    "line1": "Every part is checked against",
+    "amber": "your exact chassis",
+    "line2": "before it ever ships.",
+    "index": "01"
+  },
+  "catalogue": {
+    "label": "The deck",
+    "headline": "Ninety-nine parts, one number away",
+    "lede": "Flip through the current catalogue. Drag a card aside, or use the arrow keys — every listing carries its own OEM number.",
+    "browseAll": "Browse all parts",
+    "cta": "Shop now",
+    "hint": "Drag, or use ← →"
+  },
+  "roster": {
+    "label": "Shop by category",
+    "subtitle": "Find genuine parts fitted to your exact Toyota, Lexus, or Scion."
   },
   "categories": {
     "title": "Shop by model",
     "subtitle": "Find genuine parts fitted to your exact Toyota, Lexus, or Scion.",
     "viewAll": "View all parts",
     "partsCount": "{count, plural, one {# part} other {# parts}}"
+  },
+  "service": {
+    "label": "How it works",
+    "headline": "Ordering, plainly",
+    "rows": [
+      { "k": "Delivery area", "v": "Riyadh only, for now" },
+      { "k": "Order method", "v": "Cart → WhatsApp confirmation" },
+      { "k": "Payment", "v": "Confirmed directly with you, on WhatsApp" },
+      { "k": "Response time", "v": "Same day, during business hours" }
+    ]
+  },
+  "close": {
+    "headline": "Have a part number ready?",
+    "fineprint": "Riyadh delivery only, for now. Every order gets a reference number.",
+    "cta": "Chat on WhatsApp",
+    "browse": "Browse the catalogue"
   },
   "product": {
     "addToCart": "Add to cart",
@@ -43,8 +89,9 @@
     "empty": "Your cart is empty.",
     "continueShopping": "Continue shopping",
     "subtotal": "Subtotal",
+    "orderRef": "Order reference",
     "checkoutWhatsapp": "Checkout via WhatsApp",
-    "checkoutNote": "We'll open WhatsApp with your order details so we can confirm price, availability, and delivery with you directly.",
+    "checkoutNote": "We'll open WhatsApp with your order details and reference number so we can confirm price, availability, and delivery within Riyadh.",
     "remove": "Remove",
     "quantity": "Qty"
   },
@@ -62,7 +109,7 @@
     "cta": "Chat with us"
   },
   "footer": {
-    "tagline": "A Saudi store specialized in genuine Toyota spare parts and accessories.",
+    "tagline": "A Riyadh-based store specialized in genuine Toyota spare parts and accessories.",
     "usefulLinks": "Useful links",
     "privacyPolicy": "Privacy policy",
     "returnsPolicy": "Returns & exchange policy",
@@ -73,8 +120,8 @@
   "trust": {
     "customerService": "Customer service",
     "customerServiceDesc": "Here to help with fitment questions",
-    "fastDelivery": "Fast delivery",
-    "fastDeliveryDesc": "Across Riyadh and the Kingdom",
+    "fastDelivery": "Riyadh delivery",
+    "fastDeliveryDesc": "Same-day and next-day, within Riyadh",
     "quality": "Genuine quality",
     "qualityDesc": "OEM and OEM-equivalent parts only"
   },
@@ -84,8 +131,8 @@
     "a1": "We only list genuine OEM or OEM-equivalent parts, and note the source for every listing.",
     "q2": "What payment methods are available?",
     "a2": "For this demo, orders are confirmed over WhatsApp — no online payment is processed on the site yet.",
-    "q3": "How long does delivery take?",
-    "a3": "Delivery times are confirmed with you directly over WhatsApp once your order is placed.",
+    "q3": "Do you deliver outside Riyadh?",
+    "a3": "Not yet — delivery currently covers Riyadh only. Other cities are on the roadmap.",
     "q4": "What is the return policy?",
     "a4": "Return and exchange details are confirmed per order over WhatsApp."
   }

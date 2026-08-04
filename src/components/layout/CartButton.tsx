@@ -13,9 +13,9 @@ export function CartButton() {
     <Link
       href="/cart"
       aria-label={t("cart")}
-      className="relative flex items-center justify-center size-9 rounded-full hover:bg-surface transition-colors"
+      className="relative flex items-center justify-center size-9 hover:text-accent transition-colors"
     >
-      <ShoppingCart className="size-5" strokeWidth={1.75} />
+      <ShoppingCart className="size-[17px]" strokeWidth={1.5} />
       {count > 0 && (
         <span className="absolute -top-1 -end-1 min-w-4.5 h-4.5 px-1 rounded-full bg-accent text-accent-foreground text-[11px] font-bold flex items-center justify-center">
           {count}

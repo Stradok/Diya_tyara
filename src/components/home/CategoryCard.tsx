@@ -5,13 +5,6 @@ import { Car } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
-const GRADIENTS = [
-  "from-[#3a2a12] via-surface to-surface",
-  "from-[#122a3a] via-surface to-surface",
-  "from-[#2a123a] via-surface to-surface",
-  "from-[#123a2a] via-surface to-surface",
-];
-
 export function CategoryCard({
   slug,
   name,
@@ -24,7 +17,6 @@ export function CategoryCard({
   index: number;
 }) {
   const t = useTranslations("categories");
-  const gradient = GRADIENTS[index % GRADIENTS.length];
 
   return (
     <motion.div
@@ -35,17 +27,15 @@ export function CategoryCard({
     >
       <Link
         href={`/category/${slug}`}
-        className="group relative flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-gradient-to-br p-6 h-40 overflow-hidden transition-all hover:border-accent/60 hover:-translate-y-1"
+        className="group flex flex-col items-center justify-center gap-3 rounded-lg border border-border bg-surface p-6 h-40 transition-colors hover:border-accent/50"
       >
-        <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-80`} />
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity ring-1 ring-inset ring-accent/40 rounded-2xl" />
         <Car
-          className="relative size-9 text-foreground/80 group-hover:text-accent transition-colors"
-          strokeWidth={1.4}
+          className="size-8 text-foreground/50 group-hover:text-accent transition-colors"
+          strokeWidth={1.25}
         />
-        <div className="relative text-center">
-          <div className="font-bold text-sm">{name}</div>
-          <div className="text-xs text-muted mt-0.5">{t("partsCount", { count })}</div>
+        <div className="text-center">
+          <div className="font-display font-medium text-sm">{name}</div>
+          <div className="label-caps text-[10px] text-muted-2 mt-1">{t("partsCount", { count })}</div>
         </div>
       </Link>
     </motion.div>

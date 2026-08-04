@@ -12,12 +12,15 @@ export function buildOrderMessage(
   items: CartItem[],
   subtotal: number,
   locale: string,
-  greeting: string
+  greeting: string,
+  orderId: string
 ): string {
   const lines = items.map((i) => {
     const name = locale === "ar" ? i.nameAr : i.nameEn;
     return `• ${name} (${i.partNumber}) × ${i.qty} — ${formatSar(i.priceSar * i.qty, locale)}`;
   });
   const total = locale === "ar" ? `الإجمالي: ${formatSar(subtotal, locale)}` : `Total: ${formatSar(subtotal, locale)}`;
-  return [greeting, "", ...lines, "", total].join("\n");
+  const ref = locale === "ar" ? `رقم الطلب: ${orderId}` : `Order ref: ${orderId}`;
+  const zone = locale === "ar" ? "التوصيل: الرياض فقط حالياً" : "Delivery: Riyadh only for now";
+  return [ref, greeting, "", ...lines, "", total, zone].join("\n");
 }

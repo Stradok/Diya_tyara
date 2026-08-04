@@ -44,20 +44,20 @@ export default async function ProductPage({
   return (
     <main className="flex-1">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 grid md:grid-cols-2 gap-10">
-        <div className="aspect-square rounded-2xl border border-border bg-surface flex items-center justify-center">
+        <div className="aspect-square rounded-lg border border-border bg-surface flex items-center justify-center">
           <Wrench className="size-24 text-foreground/20" strokeWidth={1} />
         </div>
 
         <div className="flex flex-col">
-          <span className="text-xs font-mono text-muted">{product.partNumber}</span>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight mt-1 text-balance">
+          <span className="label-caps text-[10.5px] text-muted-2">{product.partNumber}</span>
+          <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.02em] mt-2 text-balance">
             {name}
           </h1>
 
           <div className="flex items-baseline gap-3 mt-5">
             {product.priceSar != null ? (
               <>
-                <span className="text-3xl font-black">{formatSar(product.priceSar, locale)}</span>
+                <span className="font-display font-bold text-3xl">{formatSar(product.priceSar, locale)}</span>
                 {product.compareAtPriceSar && (
                   <span className="text-muted line-through">
                     {formatSar(product.compareAtPriceSar, locale)}
@@ -77,7 +77,7 @@ export default async function ProductPage({
             <dl className="mt-9 divide-y divide-border border-t border-border">
               {details.map((d) => (
                 <div key={d.label} className="flex justify-between gap-4 py-3 text-sm">
-                  <dt className="text-muted">{d.label}</dt>
+                  <dt className="text-muted-2 label-caps text-[10.5px]">{d.label}</dt>
                   <dd className="font-medium text-end">{d.value}</dd>
                 </div>
               ))}

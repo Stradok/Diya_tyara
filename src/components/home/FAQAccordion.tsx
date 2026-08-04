@@ -13,39 +13,42 @@ export function FAQAccordion() {
   }));
 
   return (
-    <section className="mx-auto max-w-3xl px-4 sm:px-6 py-16 sm:py-24">
-      <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-center mb-10">
-        {t("title")}
-      </h2>
-      <div className="flex flex-col gap-3">
-        {items.map((item, i) => {
-          const isOpen = open === i;
-          return (
-            <div key={i} className="rounded-xl border border-border bg-surface overflow-hidden">
-              <button
-                type="button"
-                onClick={() => setOpen(isOpen ? null : i)}
-                className="w-full flex items-center justify-between gap-4 px-5 py-4 text-start"
-              >
-                <span className="font-semibold text-sm">{item.q}</span>
-                <ChevronDown
-                  className={`size-4 text-muted shrink-0 transition-transform duration-300 ${
-                    isOpen ? "rotate-180" : ""
+    <section className="border-t border-border">
+      <div className="mx-auto max-w-3xl px-6 sm:px-10 py-20">
+        <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.02em] mb-10">
+          {t("title")}
+        </h2>
+        <div className="border-t border-border">
+          {items.map((item, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={i} className="border-b border-border">
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  className="w-full flex items-center justify-between gap-4 py-5 text-start"
+                >
+                  <span className="font-display font-medium text-sm sm:text-base">{item.q}</span>
+                  <ChevronDown
+                    className={`size-4 text-accent shrink-0 transition-transform duration-300 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                    strokeWidth={1.5}
+                  />
+                </button>
+                <div
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                   }`}
-                />
-              </button>
-              <div
-                className={`grid transition-all duration-300 ease-in-out ${
-                  isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <p className="px-5 pb-4 text-sm text-muted">{item.a}</p>
+                >
+                  <div className="overflow-hidden">
+                    <p className="pb-5 text-sm text-muted max-w-lg">{item.a}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </section>
   );

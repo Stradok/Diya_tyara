@@ -50,7 +50,7 @@ export function ProductCarousel({
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 py-10">
       <div className="flex items-center justify-between mb-5">
-        <h2 className="text-xl sm:text-2xl font-black tracking-tight">{title}</h2>
+        <h2 className="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em]">{title}</h2>
         <div className="flex items-center gap-2">
           {categorySlug && (
             <Link

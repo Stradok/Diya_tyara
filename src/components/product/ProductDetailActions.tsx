@@ -39,7 +39,7 @@ export function ProductDetailActions({ product, name }: { product: Product; name
         href={buildWhatsAppLink(`${tw("greeting")} ${product.partNumber} - ${name}`)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 rounded-full border border-border font-bold py-3.5 px-8 hover:border-accent/60 hover:text-accent transition-colors w-fit"
+        className="inline-flex items-center justify-center gap-2 rounded-full border border-border label-caps text-[10.5px] py-3.5 px-8 hover:border-accent/60 hover:text-accent transition-colors w-fit"
       >
         {tw("cta")}
       </a>
@@ -71,9 +71,9 @@ export function ProductDetailActions({ product, name }: { product: Product; name
       <button
         type="button"
         onClick={handleAdd}
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-accent text-accent-foreground font-bold py-3.5 px-8 hover:brightness-110 active:scale-[0.98] transition-all"
+        className="inline-flex items-center justify-center gap-2 rounded-full bg-accent text-accent-foreground label-caps text-[10.5px] py-3.5 px-8 hover:brightness-110 active:scale-[0.98] transition-all"
       >
-        {added ? <Check className="size-5" /> : <ShoppingCart className="size-5" />}
+        {added ? <Check className="size-4" /> : <ShoppingCart className="size-4" />}
         {added ? formatSar(product.priceSar! * qty, locale) : t("addToCart")}
       </button>
     </div>
