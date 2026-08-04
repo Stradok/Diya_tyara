@@ -1,5 +1,5 @@
-import { DesignComingSoon } from "@/components/layout/DesignComingSoon";
+import { BlobRevealHero } from "@/components/design-5/BlobRevealHero";
 
-export default function Design5Page() {
-  return <DesignComingSoon label="Design 5" hint="Portfolio blob-cursor — up next" />;
+export default function Design5Home() {
+  return <BlobRevealHero />;
 }
