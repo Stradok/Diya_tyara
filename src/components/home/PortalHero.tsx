@@ -1,23 +1,26 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 
-/**
- * Placeholder full-bleed "photograph" until real product/shop photography
- * is supplied — swap the layer marked below for a real <Image> once it
- * exists. Kept as CSS so the portal-opening effect (scale/duotone/panels)
- * can be verified and demoed without real assets.
- */
 function PlaceholderPlate() {
   return (
     <div className="absolute inset-0">
+      <Image
+        src="/images/hero-land-cruiser.png"
+        alt="Toyota Land Cruiser in the desert"
+        fill
+        preload
+        sizes="100vw"
+        className="absolute inset-0 size-full object-cover"
+      />
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(120% 90% at 30% 20%, #1c2226 0%, #0a0c0e 55%), radial-gradient(90% 70% at 80% 85%, #16211f 0%, transparent 60%)",
+            "radial-gradient(120% 90% at 30% 20%, color-mix(in srgb, #0a0c0e 55%, transparent) 0%, color-mix(in srgb, #0a0c0e 75%, transparent) 55%), radial-gradient(90% 70% at 80% 85%, color-mix(in srgb, #16211f 45%, transparent) 0%, transparent 60%)",
         }}
       />
       <svg className="absolute inset-0 size-full opacity-[0.16]" preserveAspectRatio="xMidYMid slice">
