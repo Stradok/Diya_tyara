@@ -1,9 +1,23 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
+
+/** True for narrow / touch-primary viewports — used to tone down the zoom
+ *  and scroll-jack distance so the effect doesn't overshoot on phones. */
+function useCompactViewport() {
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 640px), (pointer: coarse)");
+    setCompact(query.matches);
+    const onChange = (e: MediaQueryListEvent) => setCompact(e.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+  return compact;
+}
 
 function PlaceholderPlate() {
   return (
@@ -48,6 +62,7 @@ export function PortalHero() {
   const locale = useLocale();
   const isRtl = locale === "ar";
   const reduce = useReducedMotion();
+  const compact = useCompactViewport();
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -59,11 +74,13 @@ export function PortalHero() {
   const panelEnd = useTransform(scrollYProgress, [0, 0.5], ["0%", isRtl ? "-115%" : "115%"]);
   const imageScale = useTransform(scrollYProgress, [0, 0.6], [1.18, 1]);
   const duotoneOpacity = useTransform(scrollYProgress, [0, 0.55], [0, 0.4]);
-  const dotA = useTransform(scrollYProgress, [0, 0.6], [0, -180]);
-  const dotB = useTransform(scrollYProgress, [0, 0.6], [0, 180]);
+  // vmin-based travel so the dots move a consistent, proportional distance
+  // on every screen size and aspect ratio instead of a fixed pixel offset.
+  const dotA = useTransform(scrollYProgress, [0, 0.6], ["0vmin", "-16vmin"]);
+  const dotB = useTransform(scrollYProgress, [0, 0.6], ["0vmin", "16vmin"]);
   const dotOpacity = useTransform(scrollYProgress, [0, 0.15, 0.6], [1, 1, 0]);
 
-  const titleScale = useTransform(scrollYProgress, [0, 0.6], [1, 1.4]);
+  const titleScale = useTransform(scrollYProgress, [0, 0.6], [1, compact ? 1.15 : 1.4]);
   const titleTracking = useTransform(scrollYProgress, [0, 0.6], [0, -0.03]);
   const titleTrackingEm = useMotionTemplate`${titleTracking}em`;
   const spanStart = useTransform(scrollYProgress, [0, 0.6], ["0vw", isRtl ? "6vw" : "-6vw"]);
@@ -71,7 +88,10 @@ export function PortalHero() {
 
   if (reduce) {
     return (
-      <section className="relative isolation-isolate overflow-hidden -mt-[58px] pt-[58px] h-[92vh] min-h-[560px]">
+      <section
+        className="relative isolation-isolate overflow-hidden -mt-[58px] pt-[58px] h-[92dvh] min-h-[560px]"
+        style={{ overscrollBehaviorY: "contain" }}
+      >
         <PlaceholderPlate />
         <div
           className="absolute inset-0"
@@ -88,9 +108,13 @@ export function PortalHero() {
   }
 
   return (
-    <section ref={containerRef} className="relative -mt-[58px] h-[250vh]">
-      <div className="sticky top-0 h-screen w-full overflow-hidden [isolation:isolate]">
-        <motion.div className="absolute inset-0" style={{ scale: imageScale }}>
+    <section
+      ref={containerRef}
+      className="relative -mt-[58px] h-[250dvh]"
+      style={{ overscrollBehaviorY: "contain", touchAction: "pan-y" }}
+    >
+      <div className="sticky top-0 h-dvh w-full overflow-hidden [isolation:isolate]">
+        <motion.div className="absolute inset-0" style={{ scale: imageScale, willChange: "transform" }}>
           <PlaceholderPlate />
         </motion.div>
 
