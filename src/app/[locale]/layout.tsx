@@ -5,10 +5,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { CartProvider } from "@/lib/cart-context";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { WhatsAppFloatingButton } from "@/components/layout/WhatsAppFloatingButton";
 import { MotionGate } from "@/components/layout/MotionGate";
+import { DesignSwitcher } from "@/components/layout/DesignSwitcher";
 import "../globals.css";
 
 const bodyFont = Sora({
@@ -81,10 +79,8 @@ export default async function LocaleLayout({
         <MotionGate />
         <NextIntlClientProvider>
           <CartProvider>
-            <Header />
-            <div className="flex-1 flex flex-col pt-[58px]">{children}</div>
-            <Footer />
-            <WhatsAppFloatingButton />
+            {children}
+            <DesignSwitcher />
           </CartProvider>
         </NextIntlClientProvider>
       </body>

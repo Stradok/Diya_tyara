@@ -1,0 +1,24 @@
+.design2-root,
+.design2-root * {
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  .design2-root,
+  .design2-root * {
+    cursor: auto;
+  }
+}
+
+@keyframes d2-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.d2-marquee-track:hover {
+  animation-play-state: paused;
+}
