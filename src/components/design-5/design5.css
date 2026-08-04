@@ -1,0 +1,8 @@
+.d5-invertible {
+  color: #000;
+  transition: color 300ms ease;
+}
+
+.d5-invertible.is-inverted {
+  color: #fff;
+}
