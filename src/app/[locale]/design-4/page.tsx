@@ -22,20 +22,22 @@ export default async function Design4Home() {
   return (
     <>
       <CategoryChips4 categories={categories} />
-      <DeliveryDial4 />
 
-      <div className="flex flex-col gap-3">
-        <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--d4-muted)" }}>
-          Quick actions
-        </span>
-        <QuickActions4 />
+      <div className="lg:grid lg:grid-cols-[auto_1fr] lg:gap-8 lg:items-start">
+        <DeliveryDial4 />
+        <div className="flex flex-col gap-3 mt-6 lg:mt-0">
+          <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--d4-muted)" }}>
+            Quick actions
+          </span>
+          <QuickActions4 />
+        </div>
       </div>
 
       <div className="flex flex-col gap-3">
         <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--d4-muted)" }}>
           Featured
         </span>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {devices.map((p, i) => (
             <ProductCard4 key={p.slug} product={p} featured={i === 0} />
           ))}
@@ -49,7 +51,7 @@ export default async function Design4Home() {
         <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--d4-muted)" }}>
           Catalogue
         </span>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {catalogue.map((p) => (
             <ProductCard4 key={p.slug} product={p} />
           ))}

@@ -29,7 +29,7 @@ export default async function Design4Category({ params }: { params: Promise<{ sl
       {products.length === 0 ? (
         <p className="text-sm py-16 text-center" style={{ color: "var(--d4-muted)" }}>—</p>
       ) : (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {products.map((p) => (
             <ProductCard4 key={p.slug} product={p} />
           ))}

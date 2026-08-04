@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { useCart } from "@/lib/cart-context";
 import { InteractiveWavesBackground } from "./InteractiveWavesBackground";
 
 const CHAIN_LERP = [0.25, 0.18, 0.14, 0.1];
@@ -22,9 +23,11 @@ export function BlobRevealHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const maskLayerRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLDivElement>(null);
-  const portfolioRef = useRef<HTMLAnchorElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
   const socialsRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("portal");
+  const tNav = useTranslations("nav");
+  const { count } = useCart();
 
   useEffect(() => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
@@ -74,12 +77,12 @@ export function BlobRevealHero() {
 
       const [headX, headY] = [chain[0].x, chain[0].y];
       invertZone(nameRef.current, headX, headY);
-      invertZone(portfolioRef.current, headX, headY);
+      invertZone(navRef.current, headX, headY);
       invertZone(socialsRef.current, headX, headY);
 
       const parallaxX = (headX - window.innerWidth / 2) * -0.015;
       const parallaxY = (headY - window.innerHeight / 2) * -0.015;
-      for (const el of [nameRef.current, portfolioRef.current, socialsRef.current]) {
+      for (const el of [nameRef.current, navRef.current, socialsRef.current]) {
         if (el) el.style.transform = `translate3d(${parallaxX}px, ${parallaxY}px, 0)`;
       }
 
@@ -127,13 +130,14 @@ export function BlobRevealHero() {
         </div>
       </div>
 
-      <Link
-        ref={portfolioRef}
-        href="/design-5/categories"
-        className="d5-invertible absolute top-6 end-6 md:top-10 md:end-10 text-sm tracking-[0.05em] uppercase hover:opacity-60"
-      >
-        Catalogue
-      </Link>
+      <div ref={navRef} className="d5-invertible absolute top-6 end-6 md:top-10 md:end-10 flex items-center gap-6 text-sm tracking-[0.05em] uppercase">
+        <Link href="/design-5/categories" className="hover:opacity-60">{tNav("allCategories")}</Link>
+        <Link href="/design-5/search" className="hover:opacity-60">{tNav("search")}</Link>
+        <Link href="/design-5/cart" className="hover:opacity-60">
+          {tNav("cart")}
+          {count > 0 ? ` (${count})` : ""}
+        </Link>
+      </div>
 
       <div ref={socialsRef} className="d5-invertible absolute bottom-6 end-6 md:bottom-10 md:end-10 flex items-center gap-3">
         {SOCIALS.map((s) => (

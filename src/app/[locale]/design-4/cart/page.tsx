@@ -31,7 +31,7 @@ export default function Design4Cart() {
   const checkoutHref = buildWhatsAppLink(buildOrderMessage(items, subtotal, locale, tw("greeting"), orderId));
 
   return (
-    <>
+    <div className="w-full max-w-2xl mx-auto flex flex-col gap-6">
       <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-d4-display)" }}>{t("title")}</h1>
 
       <div className="flex flex-col gap-3">
@@ -87,6 +87,6 @@ export default function Design4Cart() {
         </a>
       </div>
       <p className="text-xs text-center" style={{ color: "var(--d4-muted)" }}>{t("checkoutNote")}</p>
-    </>
+    </div>
   );
 }

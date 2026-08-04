@@ -18,9 +18,9 @@ export default async function Design4Layout({ children }: { children: React.Reac
 
   return (
     <div className={`design4-root min-h-dvh flex justify-center ${display.variable} ${body.variable} ${mono.variable}`} style={{ fontFamily: "var(--font-d4-body)" }}>
-      <div className="w-full max-w-[440px] min-h-dvh flex flex-col">
+      <div className="w-full max-w-[440px] md:max-w-3xl lg:max-w-5xl xl:max-w-6xl min-h-dvh flex flex-col">
         <TopBar4 categories={categories} />
-        <main className="flex-1 flex flex-col px-5 py-6 gap-6">{children}</main>
+        <main className="flex-1 flex flex-col px-5 sm:px-8 lg:px-12 py-6 lg:py-10 gap-6 lg:gap-10">{children}</main>
         <BottomTabBar4 />
       </div>
     </div>

@@ -14,7 +14,7 @@ export default async function Design4Categories() {
       <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-d4-display)" }}>
         {t("title")}
       </h1>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
         {withCounts.map((c) => (
           <Link key={c.slug} href={`/design-4/category/${c.slug}`} className="rounded-3xl d4-raised p-4 flex flex-col gap-3">
             <div className="size-11 rounded-2xl d4-debossed flex items-center justify-center">
