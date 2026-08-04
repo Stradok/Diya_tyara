@@ -1,0 +1,68 @@
+.design4-root {
+  --d4-wall-1: #dcd8cf;
+  --d4-wall-2: #d3cfc6;
+  --d4-plastic: #f3f1ea;
+  --d4-plastic-edge: #c9c5ba;
+  --d4-well: #cfcbc1;
+  --d4-ink: #2b2822;
+  --d4-muted: #7c766a;
+  --d4-hairline: #c2beb3;
+  --d4-amber: #f5a11c;
+  --d4-amber-glow: rgba(245, 161, 28, 0.45);
+  --d4-amber-deep: #c97f0e;
+  background: linear-gradient(180deg, var(--d4-wall-1), var(--d4-wall-2));
+  background-attachment: fixed;
+  color: var(--d4-ink);
+}
+
+.d4-raised {
+  background: var(--d4-plastic);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 3px rgba(58, 54, 45, 0.1),
+    0 2px 3px rgba(58, 54, 45, 0.18),
+    0 10px 22px -12px rgba(58, 54, 45, 0.35);
+}
+
+.d4-debossed {
+  background: var(--d4-well);
+  box-shadow:
+    inset 0 2px 5px rgba(58, 54, 45, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.d4-pressed {
+  background: var(--d4-well);
+  box-shadow: inset 0 2px 6px rgba(58, 54, 45, 0.3);
+}
+
+.d4-metal {
+  background: linear-gradient(180deg, #eceae4, #c8c5bc 55%, #b4b1a8);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.1),
+    0 8px 16px -4px rgba(58, 54, 45, 0.28);
+}
+
+.d4-knurl {
+  background-image: repeating-conic-gradient(from 0deg, transparent 0deg 2deg, rgba(58, 54, 45, 0.1) 2deg 4deg);
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+
+.d4-push-edge {
+  background: var(--d4-plastic-edge);
+  box-shadow: 0 4px 6px rgba(58, 54, 45, 0.28);
+}
+
+.d4-push-front {
+  background: var(--d4-plastic);
+  transform: translateY(-4px);
+  transition: transform 0.1s;
+}
+
+.d4-push-front.is-active {
+  background: var(--d4-well);
+  transform: translateY(0);
+  box-shadow: inset 0 2px 6px rgba(58, 54, 45, 0.3);
+}
